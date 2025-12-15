@@ -1,0 +1,54 @@
+openapi: 3.0.0
+info:
+  title: VELO BOOKSTORE
+  version: 2.0.1
+  description: This is a sample API created for online course. This API provides details about the online bookstore.
+servers:
+  - url: https://www.velo.dev.in
+  - url: https://www.velo.uat.in
+paths:
+  /books:
+    get:
+      summary: Get details about available books
+      description: This endpoint retrieves information about available books in the bookstore based on the provided Title or Author.
+      operationId: getBooks
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+          description: A search term to filter books by title or author.
+      responses:
+        '200':
+          description: boooks are available
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+        '509':
+          description: server Down
+components:
+  schemas:
+    Book:
+      type: object
+      properties:
+        Title:
+          type: string
+          description: Title of the book
+          example: The Great Gatsby
+        Author:
+          type: string
+          description: Author of the book
+          example: F. Scott Fitzgerald
+        ISBN:
+          type: integer
+          description: ISBN code
+          format: int64
+          example: 9780743273565
+        Availability:
+          type: boolean
+          description: Availability status
+          example: true

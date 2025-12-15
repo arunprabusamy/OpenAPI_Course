@@ -1,0 +1,186 @@
+openapi: 3.0.0
+info:
+  title: VELO BOOKSTORE
+  version: 2.0.1
+  description: This is a sample API created for online course. This API provides details about the online bookstore.
+  termsOfService: https://www.velo.in/terms
+  contact:
+    email: info@velo.in
+servers:
+  - url: https://www.velo.dev.in
+  - url: https://www.velo.uat.in
+
+paths:
+  /books:
+    get:
+      responses:
+        200:
+          description: boooks are available
+        599:
+          description: server down
+    post:
+      summary: create a new book entry
+      description: Use this api cal for creating new entry to the books table. All the details about the books has to be sent in request.
+      parameters:
+        - $ref: "#/components/parameters/isbncode"
+      requestBody:
+        description: details of the boook object
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/bookedetailreq"
+      responses:
+        "200":
+          description: Operation Successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  details:
+                    type: object
+                    required:
+                      - title
+                      - author
+                    properties:
+                      title:
+                        type: string
+                        example: simply fly
+                        description: title of the book
+                      author:
+                        type: string
+                        example: ct.gopinath
+                        description: author of the book
+                      isbn:
+                        type: integer
+                        minimum: 10089
+                        maximum: 849490505
+                        example: 86798576
+                        description: ISBN code of the book
+                      availability:
+                        type: boolean
+                        example: true
+                        enum: [0, 1]
+                        description: Availability status for the book
+
+                  _links:
+                    type: object
+                    properties:
+                      self:
+                        type: object
+                        properties:
+                          href:
+                            type: string
+                            description: self referencing link
+                            example: https://api.velo.in/dev/v1/books/0003
+
+  /books/{Mapper ID}:
+    patch:
+      summary: Update book entry
+      description: Use this api cal for creating new entry to the books table. All the details about the books has to be sent in request.
+      parameters:
+        - $ref: "#/components/parameters/isbncode"
+        - $ref: "#/components/parameters/mapperid"
+
+      requestBody:
+        description: details of the boook object
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/bookedetailreq"
+
+      responses:
+        "200":
+          description: Operation Successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  details:
+                    type: object
+                    required:
+                      - title
+                      - author
+                    properties:
+                      title:
+                        type: string
+                        example: simply fly
+                        description: title of the book
+                      author:
+                        type: string
+                        example: ct.gopinath
+                        description: author of the book
+                      isbn:
+                        type: integer
+                        minimum: 10089
+                        maximum: 849490505
+                        example: 86798576
+                        description: ISBN code of the book
+                      availability:
+                        type: boolean
+                        example: true
+                        enum: [0, 1]
+                        description: Availability status for the book
+
+                  _links:
+                    type: object
+                    properties:
+                      self:
+                        type: object
+                        properties:
+                          href:
+                            type: string
+                            description: self referencing link
+                            example: https://api.velo.in/dev/v1/books/0003
+
+components:
+  parameters:
+    isbncode:
+      in: query
+      name: isbn
+      description: ISBN code of the book
+      required: true
+      schema:
+        type: integer
+        default: 98293884774
+    mapperid:
+      in: path
+      name: Mapper ID
+      required: true
+      description: unique id for the book
+      schema:
+        type: number
+        example: 0003
+
+  schemas:
+    bookedetailreq:
+      type: object
+      properties:
+        details:
+          type: object
+          required:
+            - title
+            - author
+          properties:
+            title:
+              type: string
+              example: simply fly
+              description: title of the book
+            author:
+              type: string
+              example: ct.gopinath
+              description: author of the book
+            isbn:
+              type: integer
+              minimum: 10089
+              maximum: 849490505
+              example: 86798576
+              description: ISBN code of the book
+            availability:
+              type: boolean
+              example: true
+              enum: [0, 1]
+              description: Availability status for the book
